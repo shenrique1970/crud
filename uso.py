@@ -1,4 +1,6 @@
 from crud import CRUD
+from rich import print
+from rich.panel import Panel
 
 
 crud = CRUD()
@@ -18,12 +20,22 @@ crud.criar_tabela({
 
 while True:
 
-    print("\n===== SISTEMA ACADÊMICO =====")
-    print("1 - Cadastrar aluno")
-    print("2 - Listar alunos")
-    print("3 - Buscar aluno")
-    print("4 - Exibir estatísticas")
-    print("5 - Sair")
+    menu = (
+             f"1 - Cadastrar aluno\n"
+             f"2 - Listar alunos\n"
+             f"3 - Buscar aluno\n"
+             f"4 - Exibir estatísticas\n"
+             f"5 - Sair\n"
+    )
+
+    panel = Panel(
+        menu,
+        title="\nSISTEMA ACADÊMICO",
+        border_style="magenta",
+        padding=(1, 2),
+        expand=False,
+    )
+    print(panel)
 
     opcao = input("Escolha uma opção: ")
 
