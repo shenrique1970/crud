@@ -61,7 +61,7 @@ while True:
 
     # LISTAR
     elif opcao == "2":
-
+        # Listar todos os alunos cadastrados
         alunos = crud.ler({
             "tabela": "alunos",
             "campos": {
@@ -69,10 +69,30 @@ while True:
             }
         })
 
-        print("\nLISTA DE ALUNOS")
-
-        for aluno in alunos:
-            print(aluno)
+        if not alunos:
+            # Caso não haja alunos cadastrados, exibir uma mensagem informando que 
+            # não há alunos cadastrados
+            print(Panel(
+                "Nenhum aluno cadastrado.",
+                title="LISTA DE ALUNOS",
+                border_style="yellow",
+                expand=False,
+            ))
+        else:
+            for aluno in alunos:
+                # Desempacotando os valores da tupla
+                id_aluno, matricula, nome, curso, nota = aluno
+                # para cada aluno, exibir as informações em um painel com o título
+                #  "Aluno {id_aluno}" e borda azul
+                print(Panel(
+                    f"[bold]Matrícula:[/] {matricula}\n"
+                    f"[bold]Nome:[/] {nome}\n"
+                    f"[bold]Curso:[/] {curso}\n"
+                    f"[bold]Nota:[/] {nota}",
+                    title=f"Aluno {id_aluno}",
+                    border_style="cyan",
+                    expand=False,
+                ))
 
     # BUSCAR
     elif opcao == "3":
@@ -82,8 +102,17 @@ while True:
         aluno = crud.buscar("alunos", id_aluno)
 
         if aluno:
-            print("\nAluno encontrado:")
-            print(aluno)
+            id_aluno, matricula, nome, curso, nota = aluno
+
+            print(Panel(
+                f"[bold]Matrícula:[/] {matricula}\n"
+                f"[bold]Nome:[/] {nome}\n"
+                f"[bold]Curso:[/] {curso}\n"
+                f"[bold]Nota:[/] {nota}",
+                title=f"Aluno encontrado",
+                border_style="cyan",
+                expand=False,
+            ))
         else:
             print("Aluno não encontrado.")
 
@@ -100,20 +129,17 @@ while True:
         if len(alunos) == 0:
             print("Nenhum aluno cadastrado.")
         else:
-
             total = len(alunos)
-
-            soma_notas = 0
-
-            for aluno in alunos:
-                soma_notas += aluno[4]
-
+            soma_notas = sum(aluno[4] for aluno in alunos)
             media = soma_notas / total
 
-            print("\nESTATÍSTICAS")
-            print("Quantidade de alunos:", total)
-            print("Média geral:", round(media, 2))
-
+            print(Panel(
+                f"Quantidade de alunos: {total}\n"
+                f"Média geral: {media:.2f}",
+                title="ESTATÍSTICAS",
+                border_style="cyan",
+                expand=False,
+            ))
     # SAIR
     elif opcao == "5":
 
