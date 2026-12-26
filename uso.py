@@ -82,8 +82,8 @@ while True:
             for aluno in alunos:
                 # Desempacotando os valores da tupla
                 id_aluno, matricula, nome, curso, nota = aluno
-                # para cada aluno, exibir as informações em um painel com o título
-                #  "Aluno {id_aluno}" e borda azul
+                # para cada aluno, exibir as informações em um painel com o título "Aluno {id_aluno}" e as informações do aluno,
+                # com borda azul
                 print(Panel(
                     f"[bold]Matrícula:[/] {matricula}\n"
                     f"[bold]Nome:[/] {nome}\n"
